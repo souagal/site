@@ -1,1 +1,96 @@
-
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151413">
+  <title>Triviaria — Beta Test</title>
+  <style>
+    :root {
+      --black:#151413; --cream:#f9e9d5; --orange:#f74d12;
+      --pink:#e01e67; --teal:#13a19e; --yellow:#feba04; --purple:#8640b5;
+    }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; }
+    body {
+      min-height:100vh; background:var(--black); color:var(--cream);
+      font-family:Arial, Helvetica, sans-serif; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    header {
+      height:88px; flex:none; display:flex; align-items:center; justify-content:space-between;
+      padding:0 28px; border-bottom:4px solid #292624; position:relative; z-index:2;
+      background:var(--black);
+    }
+    .gal { font-weight:1000; font-size:43px; letter-spacing:-3px; }
+    .gal .dot { color:var(--orange); }
+    .globe { color:#a59b8c; font-size:31px; margin-left:8px; vertical-align:4px; }
+    .nav { display:flex; gap:24px; font-size:22px; font-weight:900; text-transform:uppercase; }
+    .nav span::before { content:""; display:inline-block; width:9px; height:9px; background:var(--orange); margin:0 5px 2px 0; }
+    main {
+      flex:1; min-height:0; position:relative; overflow:hidden; display:flex;
+      align-items:center; padding:4vw 5.2vw;
+    }
+    .copy { position:relative; z-index:1; width:min(58%,850px); }
+    .logo { display:block; width:min(100%,760px); height:auto; margin:0 0 18px -8px; }
+    .eyebrow { font-weight:900; font-size:clamp(22px,2.5vw,42px); margin:0 0 2px; }
+    h1 {
+      margin:0; font-size:clamp(76px,10.7vw,170px); line-height:.82;
+      letter-spacing:-.075em; font-weight:1000; text-transform:uppercase;
+    }
+    .sub {
+      margin:24px 0 0; max-width:700px; font-size:clamp(20px,2.2vw,34px);
+      line-height:1.02; font-weight:900;
+    }
+    .visual { position:absolute; inset:0; pointer-events:none; }
+    .tri { position:absolute; width:0;height:0; border-left:250px solid transparent; border-right:250px solid transparent; border-top:145px solid var(--yellow); top:0; right:20%; transform:rotate(8deg); }
+    .circle { position:absolute; width:330px;height:330px;border-radius:50%; background:var(--teal); right:-90px; bottom:-190px; }
+    .burst { position:absolute; right:6%; top:25%; width:360px; height:360px; background:var(--purple); clip-path:polygon(50% 0,61% 32%,92% 12%,75% 43%,100% 55%,68% 63%,83% 95%,53% 75%,33% 100%,35% 66%,0 75%,27% 48%,5% 23%,39% 34%); }
+    .wave { position:absolute; left:-22px; top:10%; width:230px; height:100px; border-top:18px solid var(--orange); border-radius:50%; transform:rotate(12deg); }
+    .bar { position:absolute; right:25%; bottom:16%; width:170px;height:38px;background:var(--pink);transform:rotate(-9deg); }
+    .dots { position:absolute; right:34%; bottom:8%; width:112px;height:78px;background-image:radial-gradient(var(--yellow) 7px,transparent 8px);background-size:28px 28px; }
+    footer {
+      height:76px; flex:none; border-top:4px solid #292624; background:#201e1c;
+      display:flex; align-items:center; padding:0 25px; color:#b7ac9e; font-size:19px;
+    }
+    @media(max-width:760px) {
+      header { height:68px; padding:0 17px; }
+      .gal { font-size:34px; } .globe {font-size:24px}
+      .nav { display:none; }
+      main { align-items:center; padding:9vw 7vw; }
+      .copy { width:100%; }
+      .logo { width:100%; margin-bottom:28px; }
+      h1 { font-size:clamp(70px,18vw,130px); }
+      .sub { font-size:clamp(21px,5.4vw,29px); max-width:90%; }
+      .burst { width:210px;height:210px;right:-80px;top:auto;bottom:4%;opacity:.9; }
+      .tri { right:-160px; top:4%; transform:scale(.65) rotate(8deg); }
+      .circle { width:200px;height:200px;right:-100px;bottom:-120px; }
+      .wave { width:130px; top:5%; }
+      .bar { right:10%; bottom:12%; width:100px; }
+      .dots { right:45%; bottom:5%; transform:scale(.7); }
+      footer { height:60px; font-size:14px; padding:0 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="gal"><span class="dot">.</span>GAL<span class="globe">◎</span></div>
+    <nav class="nav" aria-label="Navegação do site">
+      <span>Início</span><span>Apoio</span><span>Portfólio</span><span>Vídeos</span><span>Posts</span><span>Sala de jogos</span>
+    </nav>
+  </header>
+  <main>
+    <div class="visual" aria-hidden="true">
+      <div class="tri"></div><div class="circle"></div><div class="burst"></div>
+      <div class="wave"></div><div class="bar"></div><div class="dots"></div>
+    </div>
+    <section class="copy">
+      <img class="logo" src="assets/logotriviaria.svg" alt="Triviaria">
+      <p class="eyebrow">ESTAMOS EM</p>
+      <h1> BETA<br>TEST</h1>
+      <p class="sub">Esta é uma versão de testes do Triviaria.</p>
+    </section>
+  </main>
+  <footer>© 2026 Gal. Todos os direitos reservados.</footer>
+</body>
+</html>
