@@ -39,7 +39,8 @@
 </main>
 <script>
 const $=s=>document.querySelector(s), STREAM_KEY='triviaria-vdo-stream', CFG='triviaria-painel-cfg', FORM='triviaria-painel-form', HOST_KEY='triviaria-host-key';
-let bank=[],bankIndex=-1,historyList=[],choice=-1,jumps=3,cards=false,uni=false,audience=false,ws=null,ready=false,retry=null,roomSocket=null,roomPlayers=[];\nlet hostKey=localStorage.getItem(HOST_KEY)||Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(HOST_KEY,hostKey);
+let bank=[],bankIndex=-1,historyList=[],choice=-1,jumps=3,cards=false,uni=false,audience=false,ws=null,ready=false,retry=null,roomSocket=null,roomPlayers=[];
+let hostKey=localStorage.getItem(HOST_KEY)||Array.from(crypto.getRandomValues(new Uint8Array(24)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(HOST_KEY,hostKey);
 for(let i=0;i<4;i++)$('#alts').insertAdjacentHTML('beforeend',`<div class="altrow"><b>${'ABCD'[i]}</b><input id="fa${i}" placeholder="Alternativa ${'ABCD'[i]}"><input type="radio" name="ok" id="fr${i}" title="Correta"></div>`);
 const okIdx=()=>Math.max(0,[0,1,2,3].findIndex(i=>$('#fr'+i).checked));
 function saveForm(){localStorage.setItem(FORM,JSON.stringify({q:$('#fq').value,alts:[0,1,2,3].map(i=>$('#fa'+i).value),ok:okIdx()}))}
