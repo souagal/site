@@ -8,7 +8,7 @@ export function cookieValue(request, name) {
 function b64url(bytes) {
   let s = "";
   for (const b of bytes) s += String.fromCharCode(b);
-  return btoa(s).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return btoa(s).replace(/=/g, "").replaceAll("+", "-").replaceAll("/", "_");
 }
 function unb64url(value) {
   value = value.replace(/-/g, "+").replace(/_/g, "/");
