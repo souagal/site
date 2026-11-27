@@ -119,7 +119,11 @@ function publicMeta(meta) {
 }
 
 export default {
-  async fetch() {
-    return new Response("Triviaria Rooms · Durable Object ativo", { headers: { "content-type": "text/plain; charset=utf-8" } });
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const code = (url.pathname.split("/").filter(Boolean).pop() || "").toUpperCase();
+    if (!/^[A-Z]{4}$/.test(code)) return Response.json({ error: "Código inválido." }, { status: 400 });
+    const id = env.ROOMS.idFromName(code);
+    return env.ROOMS.get(id).fetch(request);
   }
 };
