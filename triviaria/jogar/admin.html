@@ -54,8 +54,8 @@ function openPlayer(){let u=new URL('/jogar/',location.origin);u.searchParams.se
 function roomApi(){return '/api/room/'+streamKey()}
 function roomWsUrl(){let u=new URL(roomApi(),location.href);u.protocol=location.protocol==='https:'?'wss:':'ws:';u.searchParams.set('role','host');u.searchParams.set('key',hostKey);return u.toString()}
 function renderRoomPlayers(){const el=$('#connectedPlayers');el.innerHTML=roomPlayers.length?roomPlayers.map(p=>'<div style="padding:9px;background:#151413;color:#f9e9d5;border-left:5px solid #13a19e;font-size:12px">'+escapeHtml(p.name)+'</div>').join(''):'<small style="grid-column:1/-1">Nenhum jogador conectado ainda.</small>';$('#streamStatus').textContent=roomPlayers.length+' jogador(es) conectado(s) · '+streamKey()}
-function broadcastOverlayLobby(){cmd('players',{code:streamKey(),players:roomPlayers,gameName:$('#gameName').value,logo:$('#gameLogo').value})}
-function showLobby(){cmd('lobby',{code:streamKey(),players:roomPlayers,gameName:$('#gameName').value,logo:$('#gameLogo').value})}
+function broadcastOverlayLobby(){if(ready)cmd('players',{code:streamKey(),players:roomPlayers,gameName:$('#gameName').value,logo:$('#gameLogo').value,joinUrl:new URL('/jogar/?s='+streamKey(),location.origin).href})}
+function showLobby(){if(ready)cmd('lobby',{code:streamKey(),players:roomPlayers,gameName:$('#gameName').value,logo:$('#gameLogo').value,joinUrl:new URL('/jogar/?s='+streamKey(),location.origin).href})}
 async function createRoom(){
  const code=streamKey(),payload={code,hostKey,game:'triviaria',gameName:$('#gameName').value.trim()||'Triviaria',logo:$('#gameLogo').value.trim()};
  try{const r=await fetch(roomApi(),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const data=await r.json();if(!r.ok)throw Error(data.error||'Não foi possível abrir a sala.');
