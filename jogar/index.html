@@ -9,7 +9,7 @@
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--k);color:var(--c);font-family:Montserrat,Arial,sans-serif}
 body{min-height:100svh;display:grid;place-items:center;padding:20px;background-image:url('/Assets/Fundo.svg');background-position:center;background-size:cover;background-attachment:fixed}
 .shell{width:min(510px,100%)}.top{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
-.wordmark{font:24px 'Boldonse',sans-serif;color:var(--y);letter-spacing:-1px}.tag{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--c);opacity:.75}
+.siteLogo{display:block;width:154px;max-width:42vw;height:auto}.topright{display:flex;align-items:center;gap:14px}.discordLink{display:inline-flex;align-items:center;justify-content:center;padding:10px 13px;border:3px solid var(--c);color:var(--c);text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.discordLink:hover{background:var(--c);color:var(--k)}.discordUser{display:none;align-items:center;gap:8px;color:var(--c);font-size:11px;font-weight:800;text-decoration:none}.discordUser img{width:28px;height:28px;object-fit:cover;border:2px solid var(--c)}.discordUser button{width:auto;min-height:0;margin:0;padding:7px 9px;border:2px solid var(--c);background:transparent;color:var(--c);box-shadow:none;font:800 9px Montserrat,sans-serif}.loginNotice{display:none;margin:0 0 12px;padding:10px;border:2px solid var(--p);color:var(--k);font-size:11px;font-weight:800;text-align:center}.tag{font-size:10px;font-weight:900;letter-spacing:2px;color:var(--c);opacity:.75}
 .card{background:var(--c);color:var(--k);border:4px solid var(--k);box-shadow:9px 9px var(--o);padding:clamp(22px,6vw,38px);position:relative}
 .card:before{content:"";position:absolute;right:-4px;top:-4px;width:42px;height:42px;background:var(--p);clip-path:polygon(100% 0,100% 100%,0 0)}
 .brandarea{min-height:100px;display:grid;place-items:center;margin-bottom:18px}
@@ -33,8 +33,8 @@ button:active{transform:translate(4px,4px);box-shadow:1px 1px var(--k)}
 @media(max-width:380px){.card{padding:20px}.players{grid-template-columns:1fr}}
 </style></head>
 <body><main class="shell">
-<header class="top"><div class="wordmark">.SOUAGAL</div><div class="tag">CONTROLE DE JOGO</div></header>
-<section class="card">
+<header class="top"><img class="siteLogo" src="/Assets/GAL%20-%20Logo.svg" alt=".GAL"><div class="topright"><a class="discordLink" id="discordLogin" href="/api/auth/discord">ENTRAR COM DISCORD</a><div class="discordUser" id="discordUser"><img id="discordAvatar" alt=""><span id="discordName"></span><button type="button" id="discordLogout">SAIR</button></div><div class="tag">CONTROLE DE JOGO</div></div></header>
+<section class="card"><div class="loginNotice" id="loginNotice">Não foi possível entrar com o Discord. Tente novamente.</div>
 <div class="brandarea"><div id="gameName">TRIVIARIA</div><img id="gameLogo" alt="Logo do jogo" hidden></div>
 <div id="entry">
 <div class="eyebrow">ENTRE NA PARTIDA</div><h1>Pronto pra jogar?</h1>
@@ -49,6 +49,10 @@ button:active{transform:translate(4px,4px);box-shadow:1px 1px var(--k)}
 </section></main>
 <script>
 const $=id=>document.getElementById(id),api=code=>'/api/room/'+encodeURIComponent(code);
+async function loadDiscordSession(){try{const r=await fetch('/api/auth/me',{headers:{Accept:'application/json'}});const data=await r.json();if(!data.authenticated)return;$('discordLogin').style.display='none';$('discordUser').style.display='flex';$('discordName').textContent=data.user.displayName||data.user.username;if(data.user.avatar){$('discordAvatar').src=data.user.avatar}else{$('discordAvatar').style.display='none'}}catch(e){}}
+$('discordLogout').addEventListener('click',()=>location.href='/api/auth/logout');
+if(new URLSearchParams(location.search).get('login')==='erro')$('loginNotice').style.display='block';
+loadDiscordSession();
 let socket=null,previewTimer=null;
 function showError(t){$('error').textContent=t;$('error').style.display='block'}
 function hideError(){$('error').style.display='none'}
