@@ -1,4 +1,4 @@
-import { cookieValue, sign, setCookie, clearCookie } from "../_session.js";
+import { cookieValue, sign, clearCookie } from "../_session.js";
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
@@ -26,9 +26,9 @@ export async function onRequestGet({ request, env }) {
       exp:Date.now() + 7 * 24 * 60 * 60 * 1000
     };
     const session = await sign(profile, env.SESSION_SECRET);
-    return new Response(null, {status:302, headers:{Location:"/jogar/?login=ok", "Set-Cookie": [
-      "souagal_session=" + session + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800",
-      clearCookie("souagal_oauth_state")
-    ], "Cache-Control":"no-store"}});
+    const headers = new Headers({Location:"/jogar/?login=ok", "Cache-Control":"no-store"});
+    headers.append("Set-Cookie", "souagal_session=" + session + "; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=604800");
+    headers.append("Set-Cookie", clearCookie("souagal_oauth_state"));
+    return new Response(null, {status:302, headers});
   } catch { return fail(); }
 }
