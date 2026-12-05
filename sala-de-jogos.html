@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gal | Sala de jogos</title>
+  <meta name="description" content="Sala de jogos da Gal: teste seu conhecimento com as Palavras-cruzadas da GAL.">
+  <link rel="icon" href="assets/Ponto-G.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/jogos.css">
+</head>
+
+<body>
+
+  <!-- Cabeçalho fixo (igual ao das outras páginas; "Sala de jogos" marcado como página atual) -->
+  <header class="site-header">
+    <div class="header-left">
+      <a class="brand" href="index.html" aria-label="Gal, página inicial">
+        <img src="assets/logo.svg" alt="Gal" width="934" height="278">
+      </a>
+
+      <div class="lang-switch">
+        <button type="button" class="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"
+          data-i18n-aria="lang.title" aria-label="Idioma">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4.2" ry="10" />
+            <path d="M2 12h20M4.2 6.6h15.6M4.2 17.4h15.6" />
+          </svg>
+        </button>
+
+        <ul id="lang-menu" class="lang-menu" hidden>
+          <li><button type="button" class="lang-option" data-lang="pt-BR" lang="pt-BR"><img class="flag"
+                src="assets/flags/br.svg" alt="" width="24" height="16">Português (Brasil)</button></li>
+          <li><button type="button" class="lang-option" data-lang="en" lang="en"><img class="flag"
+                src="assets/flags/en.svg" alt="" width="24" height="16">English</button></li>
+          <li><button type="button" class="lang-option" data-lang="es" lang="es"><img class="flag"
+                src="assets/flags/es.svg" alt="" width="24" height="16">Español</button></li>
+          <li><button type="button" class="lang-option" data-lang="gl" lang="gl"><img class="flag"
+                src="assets/flags/gl.svg" alt="" width="24" height="16">Galego</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="nav.menu"
+      aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Principal">
+      <ul>
+        <li>
+          <a href="index.html">
+            <img class="nav-img" src="assets/nav/inicio.png" alt="" data-i18n-alt="nav.home">
+            <span class="nav-text" data-i18n="nav.home">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="em-construcao.html">
+            <img class="nav-img" src="assets/nav/apoio.png" alt="" data-i18n-alt="nav.support">
+            <span class="nav-text" data-i18n="nav.support">Apoio</span>
+          </a>
+        </li>
+        <li>
+          <a href="portfolio.html">
+            <img class="nav-img" src="assets/nav/portfolio.png" alt="" data-i18n-alt="nav.portfolio">
+            <span class="nav-text" data-i18n="nav.portfolio">Portfólio</span>
+          </a>
+        </li>
+        <li>
+          <a href="em-construcao.html">
+            <img class="nav-img" src="assets/nav/videos.png" alt="" data-i18n-alt="nav.videos">
+            <span class="nav-text" data-i18n="nav.videos">Vídeos</span>
+          </a>
+        </li>
+        <li>
+          <a href="em-construcao.html">
+            <img class="nav-img" src="assets/nav/posts.png" alt="" data-i18n-alt="nav.posts">
+            <span class="nav-text" data-i18n="nav.posts">Posts</span>
+          </a>
+        </li>
+        <li>
+          <a href="sala-de-jogos.html" aria-current="page">
+            <img class="nav-img" src="assets/nav/sala-de-jogos.png" alt="" data-i18n-alt="nav.games">
+            <span class="nav-text" data-i18n="nav.games">Sala de jogos</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="jg">
+      <!-- Formas decorativas (posições em css/jogos.css) -->
+      <div class="scene" aria-hidden="true">
+        <img class="s j-circ-tl" src="assets/shapes/circulo-azul.svg" alt="">
+        <img class="s j-tri" src="assets/shapes/triangulo-amarelo.svg" alt="">
+        <img class="s j-rect-purple" src="assets/shapes/retangulo-roxo.svg" alt="">
+        <img class="s j-circ-tr" src="assets/shapes/circulo-roxo.svg" alt="">
+        <img class="s j-star-pink" src="assets/shapes/estrela-rosa.svg" alt="">
+        <img class="s j-dots-teal" src="assets/shapes/bolinhas-azuis.svg" alt="">
+        <img class="s j-wave-l" src="assets/shapes/linha-laranja-1.svg" alt="">
+        <img class="s j-wave-r" src="assets/shapes/linha-laranja-2.svg" alt="">
+        <img class="s j-bar-pink" src="assets/shapes/barra-rosa.svg" alt="">
+        <img class="s j-dots-purple" src="assets/shapes/bolinhas-roxas.svg" alt="">
+        <img class="s j-quad" src="assets/shapes/quadrado-laranja.svg" alt="">
+        <img class="s j-cross" src="assets/shapes/retangulos-amarelos.svg" alt="">
+        <img class="s j-circ-b" src="assets/shapes/circulo-azul.svg" alt="">
+        <img class="s j-dots-y" src="assets/shapes/bolinhas-amarelas.svg" alt="">
+        <img class="s j-star-purple" src="assets/shapes/estrela-roxa.svg" alt="">
+      </div>
+
+      <h1 class="sr-only" data-jg="heading">Sala de jogos</h1>
+
+      <!--
+        Para adicionar um jogo: copie um bloco <li class="jg-game ...">.
+        Cor do quadrinho: jg-game--orange | jg-game--teal | jg-game--purple | jg-game--pink | jg-game--yellow
+      -->
+      <ul class="jg-list">
+
+        <!-- Encruzilhada (disponível) -->
+        <li class="jg-game jg-game--orange">
+          <p class="jg-langs">
+            <span data-jg="available">Disponível em:</span>
+            <img class="flag" src="assets/flags/br.svg" alt="Português" title="Português" width="24" height="16">
+            <img class="flag" src="assets/flags/gl.svg" alt="Galego" title="Galego" width="24" height="16">
+          </p>
+
+          <!-- troque o href pelo endereço do jogo quando ele existir -->
+          <a class="jg-card" href="jogos/cruzadinha.html" aria-describedby="jg-desc-1">
+            <span class="jg-tile"><img src="assets/jogos/encruzilhada.svg" alt="" width="863" height="862"></span>
+            <span class="jg-name" data-jg="game1.name">Encruzilhada</span>
+          </a>
+          <p class="jg-desc" id="jg-desc-1" data-jg="game1.desc" data-jg-html>Teste seu conhecimento com as
+            Palavras-cruzadas da <strong>GAL</strong></p>
+        </li>
+
+        <!-- Em breve -->
+        <li class="jg-game jg-game--teal">
+          <div class="jg-card" tabindex="0" aria-describedby="jg-desc-2">
+            <span class="jg-tile">
+              <img src="assets/jogos/em-breve.svg" alt="" width="863" height="862">
+              <!-- segredo: a carinha escondida no cantinho do quadrinho (estilo em css/jogos.css).
+                   Troque o href pelo nome do arquivo do site secreto. -->
+              <a class="jg-egg" href="miauw.html" tabindex="-1" aria-hidden="true"></a>
+            </span>
+            <span class="jg-name" data-jg="game2.name">Em breve</span>
+          </div>
+          <p class="jg-desc" id="jg-desc-2" data-jg="game2.desc" data-jg-html>Ansiosos por um jogo novo? Em breve,
+            mais jogos na <strong>GAL</strong></p>
+        </li>
+
+      </ul>
+    </section>
+  </main>
+
+  <!-- Rodapé fixo -->
+  <footer class="site-footer">
+    <p class="copyright">
+      © <span id="year">2026</span> Gal. <span data-i18n="footer.rights">Todos os direitos reservados.</span>
+      <span data-i18n="footer.credits">Desenvolvido por <a href="https://devbrendown.vercel.app" target="_blank"
+          rel="noopener noreferrer">DevBrendown</a>.</span>
+    </p>
+
+    <ul class="socials">
+      <li>
+        <a class="soc soc-yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <img src="assets/icons/youtube.svg" alt="" width="28" height="20">
+        </a>
+      </li>
+      <li>
+        <a class="soc soc-dc" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+          <img src="assets/icons/discord.svg" alt="" width="26" height="26">
+        </a>
+      </li>
+      <li>
+        <a class="soc soc-bs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+          <img src="assets/icons/bluesky.svg" alt="" width="26" height="23">
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/jogos.js"></script>
+</body>
+
+</html>

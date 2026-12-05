@@ -1,0 +1,138 @@
+/* ==========================================================
+   Site da Gal | página em obras
+   Usa tudo do style.css; aqui só o que é exclusivo desta página.
+   Medidas em "u" (1u = 1px no mockup 1920x1080), como no style.css.
+   ========================================================== */
+
+/* ---------- Texto ---------- */
+
+
+/* "OBRAS" grande, na cor do papel (mesma fonte do cabeçalho) */
+.cons-big {
+  display: block;
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: max(3rem, calc(295 * var(--u)));
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+  white-space: nowrap;
+}
+
+/* contagem + barra */
+.cons-count {
+  margin: calc(28 * var(--u)) 0 calc(10 * var(--u));
+  font-family: var(--font-2);
+  font-size: max(0.9375rem, calc(28 * var(--u)));
+  font-weight: 400;
+  color: var(--paper-dim);
+}
+
+.cons-progress {
+  width: max(18rem, calc(1024 * var(--u)));
+  max-width: 100%;
+  height: max(5px, calc(10 * var(--u)));
+  background: var(--ink-2);
+}
+
+.cons-progress span {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+  transform: scaleX(1);
+  transform-origin: left center;
+  transition: transform 1s linear;
+}
+
+/* botões */
+.cons-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: max(0.5rem, calc(10 * var(--u)));
+  margin-top: calc(22 * var(--u));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(2.75rem, calc(73 * var(--u)));
+  padding: 0 max(1rem, calc(16 * var(--u)));
+  border: max(3px, calc(5 * var(--u))) solid var(--orange);
+  font: inherit;
+  font-size: max(0.9375rem, calc(32 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-main { background: var(--orange); color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--paper); }
+
+.btn:hover,
+.btn:focus-visible { transform: translateY(-3px); }
+.btn-ghost:hover { background: var(--orange); color: var(--ink); }
+
+.btn[hidden] { display: none; }
+
+.cons-status {
+  min-height: 1.5em;
+  margin: calc(18 * var(--u)) 0 0;
+  font-family: var(--font-2);
+  font-size: max(0.8125rem, calc(22 * var(--u)));
+  color: var(--yellow);
+}
+
+/* ---------- Formas (posições tiradas do mockup) ----------
+   Mesmas classes do style.css; aqui só sobrescrevo o que muda.
+   Ajuste fino: mexa só nos números dentro de calc(). */
+
+.s-tri    { left: calc(50% + (914 - 960) * var(--u)); }                 /* top e width continuam os do style.css */
+.s-bar    { left: calc(50% + (1019 - 960) * var(--u)); top: calc(114 * var(--u)); }
+.s-dots-b { left: calc(50% + (1067 - 960) * var(--u)); top: auto; bottom: calc(54 * var(--u)); }
+.s-circ   { left: calc(50% + (673 - 960) * var(--u)); bottom: calc(-387 * var(--u)); }
+
+.s-star {
+  width: calc(814 * var(--u));
+  left: auto;
+  right: calc(-80 * var(--u));
+  top: calc(216 * var(--u));
+}
+
+/* a plaquinha fica por cima da estrela */
+.s-plaq {
+  width: calc(460 * var(--u));
+  right: calc(75 * var(--u));
+  top: calc(472 * var(--u));
+  animation-delay: 0.47s;
+}
+
+/* ---------- Celular ---------- */
+
+@media (max-width: 860px) {
+  .cons-big { font-size: min(22vw, 7rem); }  
+  .cons-count { margin-top: 0.9rem; font-size: 0.9375rem; }
+  .cons-progress { width: min(100%, 22rem); height: 6px; }
+  .cons-actions { margin-top: 1.1rem; }
+  .btn { min-height: 2.75rem; font-size: 0.9375rem; padding: 0 1rem; border-width: 3px; }
+  .cons-status { font-size: 0.8125rem; }
+
+  /* menos formas, para o texto respirar */
+  .s-star { display: none; }
+  .s-tri  { left: calc(50% + (640 - 960) * var(--u)); }
+  .s-bar  { left: calc(50% + 390 * var(--u)); top: calc(28 * var(--u)); }
+  .s-circ { left: calc(-166 * var(--u)); bottom: calc(-284 * var(--u)); }
+  .s-plaq {
+    width: calc(430 * var(--u));
+    right: calc(30 * var(--u));
+    top: auto;
+    bottom: calc(-110 * var(--u));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cons-progress span, .btn { transition: none; }
+}

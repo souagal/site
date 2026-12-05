@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gal | Encruzilhada</title>
+    <link rel="icon" href="../assets/Ponto-G.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?&family=Bebas+Neue&family=Boldonse&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/cruzadinha.css">
+</head>
+
+<body>
+
+    <!-- Cabeçalho fixo (igual ao do index; "Sala de jogos" marcada como página atual) -->
+    <header class="site-header">
+        <div class="header-left">
+            <a class="brand" href="../index.html" aria-label="Gal, página inicial">
+                <img src="../assets/logo.svg" alt="Gal" width="934" height="278">
+            </a>
+
+            <div class="lang-switch">
+                <button type="button" class="lang-toggle" aria-haspopup="true" aria-expanded="false"
+                    aria-controls="lang-menu" data-i18n-aria="lang.title" aria-label="Idioma">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <ellipse cx="12" cy="12" rx="4.2" ry="10" />
+                        <path d="M2 12h20M4.2 6.6h15.6M4.2 17.4h15.6" />
+                    </svg>
+                </button>
+
+                <ul id="lang-menu" class="lang-menu" hidden>
+                    <li><button type="button" class="lang-option" data-lang="pt-BR" lang="pt-BR"><img class="flag"
+                                src="../assets/flags/br.svg" alt="" width="24" height="16">Português (Brasil)</button></li>
+                    <li><button type="button" class="lang-option" data-lang="en" lang="en"><img class="flag"
+                                src="../assets/flags/en.svg" alt="" width="24" height="16">English</button></li>
+                    <li><button type="button" class="lang-option" data-lang="es" lang="es"><img class="flag"
+                                src="../assets/flags/es.svg" alt="" width="24" height="16">Español</button></li>
+                    <li><button type="button" class="lang-option" data-lang="gl" lang="gl"><img class="flag"
+                                src="../assets/flags/gl.svg" alt="" width="24" height="16">Galego</button></li>
+                </ul>
+            </div>
+        </div>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+            data-i18n-aria="nav.menu" aria-label="Abrir menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="main-nav" class="main-nav" aria-label="Principal">
+            <ul>
+                <li>
+                    <a href="../index.html">
+                        <img class="nav-img" src="../assets/nav/inicio.png" alt="" data-i18n-alt="nav.home">
+                        <span class="nav-text" data-i18n="nav.home">Início</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../apoio.html">
+                        <img class="nav-img" src="../assets/nav/apoio.png" alt="" data-i18n-alt="nav.support">
+                        <span class="nav-text" data-i18n="nav.support">Apoio</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../portfolio.html">
+                        <img class="nav-img" src="../assets/nav/portfolio.png" alt="" data-i18n-alt="nav.portfolio">
+                        <span class="nav-text" data-i18n="nav.portfolio">Portfólio</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../videos.html">
+                        <img class="nav-img" src="../assets/nav/videos.png" alt="" data-i18n-alt="nav.videos">
+                        <span class="nav-text" data-i18n="nav.videos">Vídeos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../posts.html">
+                        <img class="nav-img" src="../assets/nav/posts.png" alt="" data-i18n-alt="nav.posts">
+                        <span class="nav-text" data-i18n="nav.posts">Posts</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="../sala-de-jogos.html" aria-current="page">
+                        <img class="nav-img" src="../assets/nav/sala-de-jogos.png" alt="" data-i18n-alt="nav.games">
+                        <span class="nav-text" data-i18n="nav.games">Sala de jogos</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="scene" aria-hidden="true">
+            <span class="m"
+                style="--m:url(../assets/shapes/circulo-azul.svg);--w:464;--r:0;left:calc(-158*var(--u));top:calc(-270*var(--u))"><img
+                    src="../assets/shapes/circulo-azul.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/barra-rosa.svg);--w:202;--r:-18.5;left:calc(333*var(--u));top:calc(-12*var(--u))"><img
+                    src="../assets/shapes/barra-rosa.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/triangulo-amarelo.svg);--w:384;--r:-7;left:calc(50% - 245*var(--u));top:calc(-80*var(--u))"><img
+                    src="../assets/shapes/triangulo-amarelo.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/circulo-azul.svg);--w:436;--r:0;left:calc(50% + 203*var(--u));top:calc(-352*var(--u))"><img
+                    src="../assets/shapes/circulo-azul.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/triangulo-amarelo.svg);--w:352;--r:75;right:calc(-106*var(--u));top:calc(-126*var(--u))"><img
+                    src="../assets/shapes/triangulo-amarelo.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/bolinhas-azuis.svg);--w:148;--r:0;right:calc(190*var(--u));top:calc(38*var(--u))"><img
+                    src="../assets/shapes/bolinhas-azuis.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/linha-laranja-1.svg);--w:406;--r:0;left:calc(-187*var(--u));top:calc(50% - 194*var(--u))"><img
+                    src="../assets/shapes/linha-laranja-1.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/bolinhas-azuis.svg);--w:187;--r:0;left:calc(-18*var(--u));top:calc(50% + 32*var(--u));clip-path:inset(0 22% 0 0)"><img
+                    src="../assets/shapes/bolinhas-azuis.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/linha-laranja-1.svg);--w:391;--r:33;right:calc(-203*var(--u));top:calc(50% - 164*var(--u))"><img
+                    src="../assets/shapes/linha-laranja-1.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/barra-rosa.svg);--w:210;--r:0;right:calc(45*var(--u));top:calc(50% - 45*var(--u))"><img
+                    src="../assets/shapes/barra-rosa.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/estrela-roxa.svg);--w:559;--r:30;right:calc(-252*var(--u));bottom:calc(-142*var(--u))"><img
+                    src="../assets/shapes/estrela-roxa.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/bolinhas-amarelas.svg);--w:149;--r:0;right:calc(335*var(--u));bottom:calc(96*var(--u))"><img
+                    src="../assets/shapes/bolinhas-amarelas.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/circulo-azul.svg);--w:510;--r:0;left:calc(50% - 43*var(--u));bottom:calc(-316*var(--u))"><img
+                    src="../assets/shapes/circulo-azul.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/retangulos-amarelos.svg);--w:473;--r:0;left:calc(388*var(--u));bottom:calc(-318*var(--u))"><img
+                    src="../assets/shapes/retangulos-amarelos.svg" alt=""></span>
+            <span class="m"
+                style="--m:url(../assets/shapes/quadrado-laranja.svg);--w:471;--r:0;left:calc(-127*var(--u));bottom:calc(-259*var(--u))"><img
+                    src="../assets/shapes/quadrado-laranja.svg" alt=""></span>
+        </div>
+
+        <!-- Tela inicial -->
+        <section class="cz-start" id="cz-start">
+            <img class="cz-logo" src="../assets/jogos/encruzilhada.svg" alt="">
+            <p class="cz-name"><span>ENCRUZILHADA</span></p>
+            <div class="cz-card">
+                <button class="cz-play" type="button" id="cz-play" data-cz="play">Jogar</button>
+                <button class="cz-how" type="button" id="cz-how" data-cz="how">Como jogar?</button>
+            </div>
+            <p class="cz-avail"><span data-cz="avail">Disponível em:</span>
+                <img src="../assets/flags/br.svg" alt="Português" width="16" height="11">
+                <img src="../assets/flags/gl.svg" alt="Galego" width="16" height="11">
+            </p>
+        </section>
+
+        <!-- Jogo (montado pelo cruzadinha.js com a fase do dia) -->
+        <section class="cz-game" id="cz-game" hidden>
+            <div class="cz-top">
+                <h1 class="cz-title">Encruzilhada</h1>
+
+                <button class="cz-timer" type="button" id="cz-timer" aria-pressed="false">
+                    <svg class="ic-pause" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 0h3.5v14H1zM7.5 0H11v14H7.5z"/></svg>
+                    <svg class="ic-play" viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1.5 0.5 11.5 7 1.5 13.5z"/></svg>
+                    <span id="cz-time">0:00</span>
+                </button>
+
+                <div class="cz-actions">
+                    <div class="cz-menuwrap">
+                        <button class="cz-act" type="button" id="cz-check" aria-haspopup="true" aria-expanded="false" aria-controls="cz-pop">
+                            <svg viewBox="0 0 34 32" fill="currentColor" aria-hidden="true"><path d="m9.08 25.04l-1.16 2.91h-7.92l12.11-27.42h7.64l5.47 12.36q-0.41 0.48-0.82 0.98l-5.87 6.94-3.26-3.66c-3.62 3.31-5.26 4.81-5.98 5.47l-1.32 1.2q0.58 0.63 1.11 1.22zm10.31-8.14l-3.52-8.78-3.52 8.78zm-0.36 7.83c0.17-0.22 2.86-3.43 5.99-7.13l5.7-6.72 3.13 2.68-2.86 3.39c-1.58 1.87-4.96 5.9-12.19 14.52l-1.56-1.7c-0.86-0.93-2.38-2.59-5.21-5.69l2.95-2.93 1.87 2c1.59 1.7 1.92 1.94 2.18 1.58z"/></svg>
+                            <span data-cz="check">Checar</span>
+                        </button>
+                        <div class="cz-pop" id="cz-pop" hidden>
+                            <button class="cz-pop-item" type="button" id="cz-auto" role="switch" aria-checked="false">
+                                <span data-cz="mAuto">Auto</span><span class="cz-sw" aria-hidden="true"></span>
+                            </button>
+                            <button class="cz-pop-item" type="button" data-esc="cel" data-cz="mCell">Célula</button>
+                            <button class="cz-pop-item" type="button" data-esc="pal" data-cz="mWord">Palavra</button>
+                            <button class="cz-pop-item" type="button" data-esc="tab" data-cz="mBoard">Tabuleiro</button>
+                        </div>
+                    </div>
+
+                    <button class="cz-act" type="button" id="cz-share">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4"/></svg>
+                        <span data-cz="share">Compartilhar</span>
+                    </button>
+
+                    <button class="cz-act" type="button" id="cz-giveup">
+                        <svg viewBox="0 0 27 31" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="m26.3 3.2h-8c-0.88 0-1.6-0.72-1.6-1.6 0-0.88-0.72-1.6-1.6-1.6h-14.4v31h3.28v-11.8h4.72c0.88 0 1.6 0.72 1.6 1.6 0 0.88 0.72 1.6 1.6 1.6h14.4z"/></svg>
+                        <span data-cz="giveup">Desistir</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="cz-stage">
+                <div class="cz-frame">
+                    <div class="cz-board" id="cz-board" role="group" aria-label="Grade"></div>
+                </div>
+
+                <section class="cz-clues" aria-labelledby="cz-h-title">
+                    <h2 id="cz-h-title" data-cz="h">Horizontal</h2>
+                    <ol id="cz-list-h"></ol>
+                </section>
+
+                <section class="cz-clues" aria-labelledby="cz-v-title">
+                    <h2 id="cz-v-title" data-cz="v">Vertical</h2>
+                    <ol id="cz-list-v"></ol>
+                </section>
+
+                <p class="cz-status" id="cz-status" role="status" aria-live="polite"></p>
+
+                <div class="cz-banner" id="cz-banner" role="status" hidden>
+                    <span class="cz-banner-ic" aria-hidden="true">
+                        <svg class="ic-win" viewBox="0 0 34 32" fill="currentColor"><path d="m9.08 25.04l-1.16 2.91h-7.92l12.11-27.42h7.64l5.47 12.36q-0.41 0.48-0.82 0.98l-5.87 6.94-3.26-3.66c-3.62 3.31-5.26 4.81-5.98 5.47l-1.32 1.2q0.58 0.63 1.11 1.22zm10.31-8.14l-3.52-8.78-3.52 8.78zm-0.36 7.83c0.17-0.22 2.86-3.43 5.99-7.13l5.7-6.72 3.13 2.68-2.86 3.39c-1.58 1.87-4.96 5.9-12.19 14.52l-1.56-1.7c-0.86-0.93-2.38-2.59-5.21-5.69l2.95-2.93 1.87 2c1.59 1.7 1.92 1.94 2.18 1.58z"/></svg>
+                        <svg class="ic-dq" viewBox="0 0 27 31" fill="currentColor"><path fill-rule="evenodd" d="m26.3 3.2h-8c-0.88 0-1.6-0.72-1.6-1.6 0-0.88-0.72-1.6-1.6-1.6h-14.4v31h3.28v-11.8h4.72c0.88 0 1.6 0.72 1.6 1.6 0 0.88 0.72 1.6 1.6 1.6h14.4z"/></svg>
+                    </span>
+                    <div class="cz-banner-tx">
+                        <strong id="cz-banner-t"></strong>
+                        <span id="cz-banner-s"></span>
+                    </div>
+                    <button class="cz-banner-btn" type="button" id="cz-banner-share"><span data-cz="share">Compartilhar</span></button>
+                    <button class="cz-banner-x" type="button" id="cz-banner-x" aria-label="Fechar">&times;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Janela "Como jogar?" -->
+    <dialog class="cz-help" id="cz-help" aria-labelledby="cz-help-title">
+        <h2 id="cz-help-title" data-cz="helpTitle">Como jogar</h2>
+        <ul id="cz-help-list"></ul>
+        <button class="cz-btn is-fill" type="button" id="cz-help-close" data-cz="close">Fechar</button>
+    </dialog>
+
+    <!-- Rodapé fixo (igual ao do index) -->
+    <footer class="site-footer">
+        <p class="copyright">
+            © <span id="year">2026</span> Gal. <span data-i18n="footer.rights">Todos os direitos reservados.</span>
+        </p>
+
+        <ul class="socials">
+            <li>
+                <a class="soc soc-yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <img src="../assets/icons/youtube.svg" alt="" width="28" height="20">
+                </a>
+            </li>
+            <li>
+                <a class="soc soc-dc" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                    <img src="../assets/icons/discord.svg" alt="" width="26" height="26">
+                </a>
+            </li>
+            <li>
+                <a class="soc soc-bs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+                    <img src="../assets/icons/bluesky.svg" alt="" width="26" height="23">
+                </a>
+            </li>
+        </ul>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cruzadinha.js"></script>
+</body>
+
+</html>

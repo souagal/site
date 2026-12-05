@@ -1,0 +1,243 @@
+/* ==========================================================
+   Site da Gal | Sala de jogos
+   Cada jogo é um quadradinho com o nome embaixo.
+   No hover (ou foco pelo teclado) desce a descrição.
+   Medidas em "u" (1u = 1px num mockup de 1920x1080), como no style.css.
+   ========================================================== */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.jg {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem max(1.25rem, calc(60 * var(--u))) 4.5rem;
+}
+
+/* ---------- Lista de jogos ---------- */
+
+.jg-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(86 * var(--u));
+}
+
+.jg-game {
+  --accent: var(--orange);
+  position: relative;
+  width: max(15rem, calc(456 * var(--u)));
+}
+
+.jg-game--orange { --accent: var(--orange); }
+.jg-game--teal   { --accent: var(--teal); }
+.jg-game--purple { --accent: var(--purple); }
+.jg-game--pink   { --accent: var(--pink); }
+.jg-game--yellow { --accent: var(--yellow); }
+
+/* "Disponível em: 🇧🇷 🇬🇱" fica por cima do quadrinho, sem empurrar nada */
+.jg-langs {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + max(0.35rem, calc(8 * var(--u))));
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-family: var(--font-2);
+  font-size: max(0.6875rem, calc(21 * var(--u)));
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  white-space: nowrap;
+}
+
+.jg-langs .flag { width: 1.25rem; height: auto; aspect-ratio: 3 / 2; }
+
+/* ---------- Quadrinho ---------- */
+
+.jg-card {
+  display: block;
+  padding: max(0.4rem, calc(16 * var(--u)));
+  background: var(--ink-2);
+  border: max(2px, calc(4 * var(--u))) solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jg-tile {
+  display: block;
+  position: relative;
+  aspect-ratio: 412 / 315;
+  overflow: hidden;
+  background: var(--accent);
+}
+
+.jg-tile img {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  height: 82%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.jg-game:hover .jg-tile img,
+.jg-game:focus-within .jg-tile img { transform: translateX(-50%) scale(1.06); }
+
+/* segredo: carinha escondida no cantinho do quadrinho "Em breve".
+   Quase invisível; ao passar o mouse em cima dela, aparece e dá uma viradinha.
+   É um background (e não um <img>) para não pegar as regras de ".jg-tile img". */
+.jg-egg {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  width: max(0.9rem, calc(26 * var(--u)));
+  aspect-ratio: 1;
+  background: url("../assets/carinha.webp") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  opacity: 0.2;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+/* área de toque maior que a carinha, para dar para acertar no celular */
+.jg-egg::after { content: ""; position: absolute; inset: -0.6rem; }
+
+.jg-egg:hover,
+.jg-egg:focus-visible {
+  opacity: 1;
+  transform: scale(1.5) rotate(-6deg);
+}
+
+.jg-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(0.6rem, calc(20 * var(--u))) 0 max(0.35rem, calc(10 * var(--u)));
+  font-family: var(--font-3);
+  font-size: max(0.95rem, calc(27 * var(--u)));
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* quadradinho colorido antes do nome, como no menu */
+.jg-name::before {
+  content: "";
+  flex: none;
+  width: 0.32em;
+  height: 0.32em;
+  margin-right: 0.3em;
+  background: var(--accent);
+}
+
+/* ---------- Descrição que desce ---------- */
+
+.jg-desc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 2;
+  margin: calc(max(2px, calc(4 * var(--u))) * -1) 0 0;
+  padding: max(0.9rem, calc(22 * var(--u))) max(0.9rem, calc(24 * var(--u))) max(0.9rem, calc(24 * var(--u)));
+  background: var(--ink-2);
+  border: max(2px, calc(4 * var(--u))) solid var(--rule);
+  border-top: 0;
+  text-align: center;
+  font-family: var(--font);
+  font-size: max(0.875rem, calc(24 * var(--u)));
+  font-weight: 800;
+  line-height: 1.3;
+
+  /* escondida: "enrolada" para cima */
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease, visibility 0s linear 0.35s;
+}
+
+.jg-desc strong { font-weight: 900; }
+
+.jg-game:hover .jg-desc,
+.jg-game:focus-within .jg-desc {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition-delay: 0s;
+}
+
+/* ---------- Formas (cena) ---------- */
+
+.j-circ-tl     { width: calc(464 * var(--u)); left: calc(-150 * var(--u)); top: calc(-215 * var(--u)); animation-delay: 0.05s; }
+.j-tri         { width: calc(520 * var(--u)); left: calc(50% + (562 - 960) * var(--u)); top: calc(-95 * var(--u)); animation-delay: 0.10s; }
+.j-rect-purple { width: calc(250 * var(--u)); left: calc(50% + (356 - 960) * var(--u)); top: calc(50 * var(--u)); rotate: -8deg; animation-delay: 0.15s; }
+.j-circ-tr     { width: calc(476 * var(--u)); left: calc(50% + (1119 - 960) * var(--u)); top: calc(-317 * var(--u)); animation-delay: 0.20s; }
+.j-star-pink   { width: calc(420 * var(--u)); right: calc(-150 * var(--u)); top: calc(-40 * var(--u)); animation-delay: 0.25s; }
+.j-dots-teal   { width: calc(143 * var(--u)); left: calc(50% + (1558 - 960) * var(--u)); top: calc(98 * var(--u)); animation-delay: 0.30s; }
+.j-wave-l      { width: calc(250 * var(--u)); left: calc(-25 * var(--u)); top: calc(304 * var(--u)); animation-delay: 0.35s; }
+.j-wave-r      { width: calc(230 * var(--u)); right: calc(-25 * var(--u)); top: calc(293 * var(--u)); animation-delay: 0.40s; }
+.j-bar-pink    { width: calc(200 * var(--u)); left: calc(50% + (1639 - 960) * var(--u)); top: calc(446 * var(--u)); rotate: 4deg; animation-delay: 0.45s; }
+.j-dots-purple { width: calc(131 * var(--u)); left: calc(30 * var(--u)); top: calc(523 * var(--u)); animation-delay: 0.50s; }
+.j-quad        { width: calc(360 * var(--u)); left: calc(-90 * var(--u)); bottom: calc(-60 * var(--u)); animation-delay: 0.55s; }
+.j-cross       { width: calc(409 * var(--u)); left: calc(50% + (360 - 960) * var(--u)); bottom: calc(-90 * var(--u)); animation-delay: 0.60s; }
+.j-circ-b      { width: calc(459 * var(--u)); left: calc(50% + (890 - 960) * var(--u)); bottom: calc(-275 * var(--u)); animation-delay: 0.65s; }
+.j-dots-y      { width: calc(143 * var(--u)); left: calc(50% + (1417 - 960) * var(--u)); bottom: calc(62 * var(--u)); animation-delay: 0.70s; }
+.j-star-purple { width: calc(350 * var(--u)); right: calc(-60 * var(--u)); bottom: calc(-100 * var(--u)); animation-delay: 0.75s; }
+
+/* ---------- Celular e telas sem hover ---------- */
+
+/* sem mouse não existe hover: a descrição fica sempre visível, embaixo do quadrinho */
+@media (hover: none), (max-width: 860px) {
+  .jg-desc {
+    position: static;
+    margin: 0;
+    border-top: 0;
+    opacity: 1;
+    visibility: visible;
+    clip-path: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .jg { padding: 3.5rem 1rem 2rem; align-items: flex-start; }
+
+  .jg-list {
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    width: 100%;
+  }
+
+  .jg-game { width: min(22rem, 100%); }
+  .jg-name { font-size: 1.05rem; }
+  .jg-desc { font-size: 0.9375rem; }
+
+  /* menos formas, para não ficar bagunçado em tela estreita */
+  .j-rect-purple, .j-bar-pink, .j-dots-y, .j-cross, .j-circ-tr, .j-wave-r { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jg-desc, .jg-tile img, .jg-egg { transition: none; }
+}

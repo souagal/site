@@ -1,0 +1,12 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 863 862" width="863" height="862" role="img" aria-label="Em breve">
+	<style>
+		.s0 { fill: #f9e9d5 }
+		.s1 { fill: #151413 }
+		.q { fill: none; stroke: #f9e9d5; stroke-width: 110; stroke-linejoin: round }
+	</style>
+	<path fill-rule="evenodd" class="s0" d="m862 0v862h-862v-862z"/>
+	<path fill-rule="evenodd" class="s1" d="m835.17 26.83v802.98h-802.98v-802.98z"/>
+	<!-- ponto de interrogação desenhado em vetor -->
+	<path class="q" d="M301 305A130 130 0 1 1 431 435V505"/>
+	<circle class="s0" cx="431" cy="690" r="62"/>
+</svg>

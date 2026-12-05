@@ -1,0 +1,9 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 863 862" width="863" height="862" role="img" aria-label="Encruzilhada">
+	<style>
+		.s0 { fill: #f9e9d5 }
+		.s1 { fill: #151413 }
+	</style>
+	<path fill-rule="evenodd" class="s0" d="m862 0v862h-862v-862z"/>
+	<path fill-rule="evenodd" class="s1" d="m835.17 26.83v802.98h-802.98v-802.98z"/>
+	<path class="s0" d="m230.7 76.9v153.8h-153.8v-153.8zm184.2 0v153.8h-153.8v-153.8zm184.21 0v153.8h-152.02v-153.8zm-368.4 554.4v153.8h-153.8v-153.8zm184.2 0v153.8h-153.8v-153.8zm184.2 0v153.8h-152.01v-153.8zm-184.2-368.41v153.8h-153.8v-153.8zm184.2 0v153.8h-152.01v-153.8zm184.2 0v152.01h-152.01v-152.01zm-368.41 184.21v153.8h-153.8v-153.8zm-184.2 0v153.8h-153.8v-153.8zm552.61 0v152.01h-152.02v-152.01z"/>
+</svg>

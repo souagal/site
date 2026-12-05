@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gal | Página em obras</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/Ponto-G.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/em-construcao.css">
+</head>
+
+<body>
+
+  <!-- Cabeçalho fixo (igual ao do index) -->
+  <header class="site-header">
+    <div class="header-left">
+      <a class="brand" href="index.html" aria-label="Gal, página inicial">
+        <img src="assets/logo.svg" alt="Gal" width="934" height="278">
+      </a>
+
+      <div class="lang-switch">
+        <button type="button" class="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu"
+          data-i18n-aria="lang.title" aria-label="Idioma">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <ellipse cx="12" cy="12" rx="4.2" ry="10" />
+            <path d="M2 12h20M4.2 6.6h15.6M4.2 17.4h15.6" />
+          </svg>
+        </button>
+
+        <ul id="lang-menu" class="lang-menu" hidden>
+          <li><button type="button" class="lang-option" data-lang="pt-BR" lang="pt-BR"><img class="flag"
+                src="assets/flags/br.svg" alt="" width="24" height="16">Português (Brasil)</button></li>
+          <li><button type="button" class="lang-option" data-lang="en" lang="en"><img class="flag"
+                src="assets/flags/en.svg" alt="" width="24" height="16">English</button></li>
+          <li><button type="button" class="lang-option" data-lang="es" lang="es"><img class="flag"
+                src="assets/flags/es.svg" alt="" width="24" height="16">Español</button></li>
+          <li><button type="button" class="lang-option" data-lang="gl" lang="gl"><img class="flag"
+                src="assets/flags/gl.svg" alt="" width="24" height="16">Galego</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="nav.menu"
+      aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Principal">
+      <ul>
+        <li>
+          <a href="index.html">
+            <img class="nav-img" src="assets/nav/inicio.png" alt="" data-i18n-alt="nav.home">
+            <span class="nav-text" data-i18n="nav.home">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="apoio.html">
+            <img class="nav-img" src="assets/nav/apoio.png" alt="" data-i18n-alt="nav.support">
+            <span class="nav-text" data-i18n="nav.support">Apoio</span>
+          </a>
+        </li>
+        <li>
+          <a href="portfolio.html">
+            <img class="nav-img" src="assets/nav/portfolio.png" alt="" data-i18n-alt="nav.portfolio">
+            <span class="nav-text" data-i18n="nav.portfolio">Portfólio</span>
+          </a>
+        </li>
+        <li>
+          <a href="videos.html">
+            <img class="nav-img" src="assets/nav/videos.png" alt="" data-i18n-alt="nav.videos">
+            <span class="nav-text" data-i18n="nav.videos">Vídeos</span>
+          </a>
+        </li>
+        <li>
+          <a href="posts.html">
+            <img class="nav-img" src="assets/nav/posts.png" alt="" data-i18n-alt="nav.posts">
+            <span class="nav-text" data-i18n="nav.posts">Posts</span>
+          </a>
+        </li>
+        <li>
+          <a href="sala-de-jogos.html">
+            <img class="nav-img" src="assets/nav/sala-de-jogos.png" alt="" data-i18n-alt="nav.games">
+            <span class="nav-text" data-i18n="nav.games">Sala de jogos</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <!-- Formas da cena (a ordem importa: a plaquinha fica por cima da estrela) -->
+      <div class="scene" aria-hidden="true">
+        <img class="s s-tri" src="assets/shapes/triangulo-amarelo.svg" alt="">
+        <img class="s s-dots-b" src="assets/shapes/bolinhas-azuis.svg" alt="">
+        <img class="s s-bar" src="assets/shapes/barra-rosa.svg" alt="">
+        <img class="s s-wave-r" src="assets/shapes/linha-laranja-2.svg" alt="">
+        <img class="s s-star" src="assets/shapes/estrela-roxa.svg" alt="">
+        <img class="s s-plaq" src="assets/Plaquinha-G.svg" alt="">
+        <img class="s s-circ" src="assets/shapes/circulo-azul.svg" alt="">
+      </div>
+
+      <div class="hero-text">
+        <h1 class="hero-title">
+          <span class="hero-hi" data-cons="title.small">Página em</span>
+          <span class="cons-big" data-cons="title.big">OBRAS</span>
+        </h1>
+
+        <p class="hero-lead" data-cons="lead">Essa página ainda não está terminada, ou não foi liberada para o público
+          geral!</p>
+
+        <p class="cons-count" id="cons-count"></p>
+        <div class="cons-progress" aria-hidden="true"><span id="cons-bar"></span></div>
+
+        <div class="cons-actions">
+          <a class="btn btn-main" href="index.html" data-cons="btn.home">Voltar ao início</a>
+          <button class="btn btn-ghost" type="button" id="cons-stay" data-cons="btn.stay">Ficar aqui</button>
+        </div>
+
+        <p class="cons-status" id="cons-status" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé fixo (igual ao do index) -->
+  <footer class="site-footer">
+    <p class="copyright">
+      © <span id="year">2026</span> Gal. <span data-i18n="footer.rights">Todos os direitos reservados.</span>
+      <span data-i18n="footer.credits">Desenvolvido por <a href="https://devbrendown.vercel.app" target="_blank"
+          rel="noopener noreferrer">DevBrendown</a>.</span>
+    </p>
+
+    <ul class="socials">
+      <li>
+        <a class="soc soc-yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <img src="assets/icons/youtube.svg" alt="" width="28" height="20">
+        </a>
+      </li>
+      <li>
+        <a class="soc soc-dc" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+          <img src="assets/icons/discord.svg" alt="" width="26" height="26">
+        </a>
+      </li>
+      <li>
+        <a class="soc soc-bs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+          <img src="assets/icons/bluesky.svg" alt="" width="26" height="23">
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+  <!-- main.js cuida do idioma, menu e rodapé; em-construcao.js cuida dos textos desta página e da volta pro index -->
+  <script src="js/main.js"></script>
+  <script src="js/em-construcao.js"></script>
+</body>
+
+</html>

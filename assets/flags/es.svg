@@ -1,0 +1,17 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1544 1080" width="1544" height="1080">
+	<style>
+		.s0 { fill: #e62829 } 
+		.s1 { fill: #feba04 } 
+		.s2 { fill: #f9e9d5 } 
+		.s3 { fill: #f74d12 } 
+	</style>
+	<g id="Sp">
+		<path id="Fundo" fill-rule="evenodd" class="s0" d="m1543 0v1080h-1543v-1080z"/>
+		<path id="meio" fill-rule="evenodd" class="s1" d="m1543 297v540h-1543v-540z"/>
+		<g id="brasão">
+			<path id="Layer 6" class="s2" d="m260 381v366h-48v-366zm455 0v366h-48v-366z"/>
+			<path id="Layer 6 copy 4" class="s3" d="m667 381v-42h48v42zm-396 366v33h-70v-33zm455 0v33h-70v-33zm-514-366v-42h48v42zm424-40v27h-345v-27z"/>
+			<path id="Shape 1" class="s0" d="m636 420v149h79v31h-79v7.5c0 95.27-77.23 172.5-172.5 172.5-95.27 0-172.5-77.23-172.5-172.5v-7.5h-79v-31h79v-149zm-298-44v35h-47v-35zm59 0v35h-47v-35zm59 0v35h-47v-35zm59 0v35h-47v-35zm59 0v35h-47v-35zm62 0v35h-50v-35z"/>
+		</g>
+	</g>
+</svg>

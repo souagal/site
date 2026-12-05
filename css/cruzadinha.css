@@ -1,0 +1,545 @@
+/* Site da Gal | Encruzilhada (cruzadinha). Usa o style.css; medidas em "u" (mockup 1920x1080). */
+
+main { position: relative; display: flex; }
+.main-nav a[aria-current="page"] { color: var(--paper); }
+
+/* formas laranja (a máscara pinta qualquer asset de laranja) */
+.m {
+  position: absolute;
+  width: calc(var(--w) * var(--u));
+  transform: rotate(calc(var(--r, 0) * 1deg));
+  background: var(--orange);
+  -webkit-mask: var(--m) center / 100% 100% no-repeat;
+  mask: var(--m) center / 100% 100% no-repeat;
+}
+.m img { display: block; width: 100%; height: auto; visibility: hidden; }
+
+/* tela inicial */
+.cz-start { position: relative; z-index: 1; margin: auto; padding: 1rem; text-align: center; }
+
+.cz-logo { width: max(9rem, calc(254 * var(--u))); height: auto; margin: 0 auto; padding-bottom: 10px;}
+
+/* nome sob a logo */
+.cz-name { margin: calc(6 * var(--u)) 0 0; line-height: 1; }
+.cz-name span {
+  display: inline-block;
+  max-width: 100%;
+  font-family: var(--font-3), sans-serif;
+  font-weight: 400;
+  font-size: max(0.8rem, calc(40 * var(--u)));
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.cz-name span::before {
+  content: "";
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-right: 0.1em;
+  background: var(--orange);
+}
+
+.cz-card {
+  display: grid;
+  justify-items: center;
+  gap: max(0.5rem, calc(10 * var(--u)));
+  width: max(15rem, calc(396 * var(--u)));
+  margin: calc(14 * var(--u)) auto 0;
+  padding: max(0.75rem, calc(21 * var(--u))) 0;
+  background: var(--ink-2);
+  border: max(2px, calc(4 * var(--u))) solid var(--rule);
+}
+
+.cz-play, .cz-how {
+  border: max(2px, calc(5 * var(--u))) solid var(--orange);
+  font-family: var(--font);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--paper);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.cz-play:hover, .cz-how:hover { transform: translateY(-2px); }
+
+.cz-play {
+  min-width: calc(189 * var(--u));
+  min-height: max(2.75rem, calc(69 * var(--u)));
+  background: var(--orange);
+  font-size: max(1.25rem, calc(42 * var(--u)));
+  font-weight: 900;
+}
+.cz-how {
+  min-width: calc(189 * var(--u));
+  min-height: max(2.25rem, calc(45 * var(--u)));
+  background: transparent;
+  font-size: max(0.8125rem, calc(24 * var(--u)));
+}
+
+.cz-avail {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  width: max(15rem, calc(396 * var(--u)));
+  margin: calc(8 * var(--u)) auto 0;
+  font-size: max(0.75rem, calc(22 * var(--u)));
+  text-transform: uppercase;
+  color: var(--paper-dim);
+}
+.cz-avail img { width: 1rem; height: auto; }
+
+/* ---------- jogo (conforme o mockup) ---------- */
+
+.cz-game {
+  --cz-board: max(18rem, calc(610 * var(--u)));   /* lado da grade (com a moldura) */
+  --cz-red: #e3342b;
+  --cz-ok-txt: #44d6c6;
+  --cz-bad-txt: #ff7a6b;
+
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cz-game[hidden] { display: none; }
+
+/* linha do topo: título, cronômetro e botões */
+.cz-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: max(0.5rem, calc(12 * var(--u)));
+  padding: max(0.75rem, calc(25 * var(--u))) max(1rem, calc(40 * var(--u))) 0;
+}
+
+.cz-title {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  font-family: var(--font-3), sans-serif;
+  font-weight: 400;
+  font-size: max(1rem, calc(44 * var(--u)));
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.cz-title::before {
+  content: "";
+  display: inline-block;
+  width: 0.2em;
+  height: 0.2em;
+  margin-right: 0.06em;
+  background: var(--orange);
+}
+
+.cz-timer, .cz-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: max(2.5rem, calc(50 * var(--u)));
+  padding: 0 max(0.65rem, calc(14 * var(--u)));
+  border: max(2px, calc(4 * var(--u))) solid var(--rule);
+  background: var(--ink-2);
+  color: var(--paper);
+  font-family: var(--font), sans-serif;
+  font-weight: 800;
+  font-size: max(0.9375rem, calc(32 * var(--u)));
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.cz-timer { font-size: max(0.9375rem, calc(30 * var(--u))); font-variant-numeric: tabular-nums; }
+.cz-timer svg { width: 0.7em; height: auto; }
+.cz-act svg { height: 1em; width: auto; }
+.cz-timer:hover:not(:disabled), .cz-act:hover:not(:disabled) { transform: translateY(-2px); }
+.cz-timer:disabled, .cz-act:disabled { opacity: 0.45; cursor: default; }
+
+.cz-timer[aria-pressed="true"] .ic-pause,
+.cz-timer[aria-pressed="false"] .ic-play { display: none; }
+
+.cz-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: max(0.35rem, calc(8 * var(--u)));
+  margin-left: auto;
+}
+
+/* menu do Checar */
+.cz-menuwrap { position: relative; }
+
+.cz-pop {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 40;
+  min-width: max(11.5rem, calc(260 * var(--u)));
+  padding: 0.25rem 1rem;
+  border-radius: 0.875rem;
+  background: #fff;
+  color: #1b1a19;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.cz-pop[hidden] { display: none; }
+
+.cz-pop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.8rem 0;
+  border: 0;
+  border-bottom: 1px solid #e1e1e1;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-2), sans-serif;
+  font-weight: 500;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+}
+.cz-pop-item:last-child { border-bottom: 0; }
+.cz-pop-item:hover { color: var(--orange); }
+.cz-pop :focus-visible { outline-color: var(--orange); }
+
+.cz-sw {
+  position: relative;
+  flex: none;
+  width: 2.6rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: #d7d7dc;
+  transition: background 0.15s ease;
+}
+.cz-sw::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease;
+}
+[aria-checked="true"] > .cz-sw { background: var(--orange); }
+[aria-checked="true"] > .cz-sw::after { transform: translateX(1.1rem); }
+
+/* área da grade e das dicas */
+.cz-stage {
+  display: grid;
+  grid-template-columns: calc(var(--cz-board) + 38 * var(--u)) max(11rem, calc(320 * var(--u))) max(11rem, calc(320 * var(--u)));
+  grid-template-rows: var(--cz-board) auto;
+  column-gap: calc(12 * var(--u));
+  justify-content: center;
+  align-content: start;
+  padding: max(0.75rem, calc(70 * var(--u))) 1rem 1rem calc(1rem + 102 * var(--u));
+}
+
+.cz-frame {
+  grid-column: 1;
+  grid-row: 1;
+  box-sizing: border-box;
+  width: var(--cz-board);
+  height: var(--cz-board);
+  margin-right: calc(38 * var(--u));
+  padding: max(5px, calc(12 * var(--u)));
+  background: var(--paper);
+}
+
+.cz-board {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--n, 5), minmax(0, 1fr));
+  gap: max(2px, calc(3 * var(--u)));
+  width: 100%;
+  height: 100%;
+  padding: max(3px, calc(7 * var(--u)));
+  background: var(--ink);
+  container-type: inline-size;
+}
+
+.cz-msg {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  font-family: var(--font), sans-serif;
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.cz-cell { position: relative; min-width: 0; min-height: 0; background: var(--paper); }
+.cz-cell.is-block { background: transparent; }
+
+.cz-num {
+  position: absolute;
+  top: 4%;
+  left: 6%;
+  z-index: 1;
+  font-family: "Bebas Neue", var(--font), sans-serif;
+  font-weight: 400;
+  font-size: 0.9rem;
+  font-size: calc(24cqw / var(--n, 5));
+  line-height: 1;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+/* letra grande, no estilo do mockup; ajuste o 46cqw se quiser maior ou menor */
+.cz-inp {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-3), sans-serif;
+  font-weight: 400;
+  font-size: 1.5rem;
+  font-size: calc(46cqw / var(--n, 5));
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: transparent;
+  outline: none;
+  cursor: pointer;
+}
+
+/* três tons, como no mockup: casa, palavra e palavra que cruza */
+.cz-cell.is-cross { background: #fae0a6; }
+.cz-cell.is-word  { background: #f9b9a0; }
+.cz-cell.is-sel   { background: #fcbc78; }
+.cz-cell.is-ok    { background: #bfe8e2; }
+.cz-cell.is-wrong .cz-inp { color: var(--cz-red); }
+
+/* pausado: esconde as letras */
+.cz-board.is-paused { pointer-events: none; }
+.cz-board.is-paused .cz-inp, .cz-board.is-paused .cz-num { visibility: hidden; }
+
+/* painéis de dicas */
+.cz-clues {
+  grid-row: 1;
+  box-sizing: border-box;
+  height: var(--cz-board);
+  overflow: auto;
+  padding: max(0.5rem, calc(10 * var(--u))) max(0.5rem, calc(12 * var(--u)));
+  background: var(--ink);
+  border: max(2px, calc(4 * var(--u))) solid var(--rule);
+}
+
+.cz-clues h2 {
+  margin: 0 0 max(0.4rem, calc(8 * var(--u)));
+  font-family: var(--font), sans-serif;
+  font-weight: 900;
+  font-size: max(1rem, calc(32 * var(--u)));
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--paper);
+  overflow-wrap: anywhere;
+}
+.cz-clues h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-right: 0.1em;
+  background: var(--orange);
+}
+
+.cz-clues ol { display: grid; gap: max(0.35rem, calc(10 * var(--u))); margin: 0; padding: 0; list-style: none; }
+
+.cz-clue {
+  display: grid;
+  grid-template-columns: max(1.5rem, calc(28 * var(--u))) minmax(0, 1fr);
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font), sans-serif;
+  font-weight: 500;
+  font-size: max(0.875rem, calc(22 * var(--u)));
+  line-height: 1.15;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.cz-clue-n { color: var(--orange); font-weight: 800; }
+.cz-clue.is-active { background: #5a2613; background: color-mix(in srgb, var(--orange) 32%, var(--ink)); }
+
+.cz-status {
+  grid-column: 1;
+  grid-row: 2;
+  width: var(--cz-board);
+  min-height: 1.5em;
+  margin: max(0.5rem, calc(14 * var(--u))) 0 0;
+  font-family: var(--font), sans-serif;
+  font-weight: 600;
+  font-size: max(0.875rem, calc(22 * var(--u)));
+  color: var(--paper-dim);
+}
+.cz-status[data-tipo="erro"] { color: var(--cz-bad-txt); }
+.cz-status[data-tipo="ok"] { color: var(--cz-ok-txt); }
+
+/* banner de fim de jogo (completou ou desistiu): flutua no meio da tela e não ocupa espaço na página */
+.cz-banner {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  width: min(30rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: center;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font), sans-serif;
+  animation: cz-in 0.3s ease both;
+}
+.cz-banner[hidden] { display: none; }
+.cz-banner[data-tipo="dq"] { background: var(--orange); color: var(--white); }
+
+.cz-banner-ic svg { display: block; height: 3rem; width: auto; }
+.cz-banner[data-tipo="ok"] .ic-dq, .cz-banner[data-tipo="dq"] .ic-win { display: none; }
+
+.cz-banner-tx { display: grid; gap: 0.35rem; min-width: 0; }
+.cz-banner-tx strong { font-weight: 900; font-size: 1.75rem; line-height: 1.1; text-transform: uppercase; }
+.cz-banner-tx span { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+
+.cz-banner-btn {
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
+  border: 3px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font), sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cz-banner[data-tipo="dq"] .cz-banner-btn { display: none; }
+
+.cz-banner-x {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cz-banner-btn:focus-visible, .cz-banner-x:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+@keyframes cz-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+
+/* botões simples (janela "Como jogar?" e "tentar de novo") */
+.cz-btn {
+  min-height: max(2.25rem, calc(45 * var(--u)));
+  padding: 0 max(0.9rem, calc(22 * var(--u)));
+  border: max(2px, calc(4 * var(--u))) solid var(--orange);
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font), sans-serif;
+  font-weight: 800;
+  font-size: max(0.8125rem, calc(22 * var(--u)));
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.cz-btn.is-fill { background: var(--orange); }
+
+.cz-timer:focus-visible, .cz-act:focus-visible, .cz-clue:focus-visible, .cz-btn:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+/* escurece o fundo (as formas continuam visíveis) para a grade e as dicas se destacarem.
+   Mude o 0.5 para deixar o fundo mais claro ou mais escuro. */
+main:has(.cz-game:not([hidden])) .scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* sombra suave atrás dos blocos do jogo */
+.cz-frame, .cz-clues, .cz-banner {
+  box-shadow: 0 calc(10 * var(--u)) calc(34 * var(--u)) rgba(0, 0, 0, 0.55);
+}
+
+/* janela "Como jogar?" */
+.cz-help {
+  box-sizing: border-box;
+  width: min(32rem, calc(100% - 2rem));
+  padding: 1.25rem 1.5rem;
+  border: max(2px, calc(4 * var(--u))) solid var(--rule);
+  background: var(--ink-2);
+  color: var(--paper);
+  font-family: var(--font), sans-serif;
+}
+.cz-help::backdrop { background: rgba(0, 0, 0, 0.65); }
+.cz-help h2 { margin: 0 0 0.75rem; font-weight: 900; font-size: 1.25rem; text-transform: uppercase; }
+.cz-help ul { display: grid; gap: 0.6rem; margin: 0 0 1.25rem; padding-left: 1.1rem; line-height: 1.35; }
+
+@media (max-width: 860px) {
+  .cz-start .cz-logo { width: min(50vw, 11rem); }
+
+  .cz-name span { font-size: clamp(0.8rem, 4.6vw, 1.4rem); }
+  .cz-title { flex: 1 1 100%; font-size: clamp(0.9rem, 5vw, 1.5rem); }
+  .cz-actions { margin-left: 0; flex: 1 1 100%; }
+  .cz-act { font-size: 0.9375rem; }
+
+  .cz-stage {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 0.75rem;
+    justify-content: stretch;
+    width: min(100%, 38rem);
+    margin: 0 auto;
+    padding: 1rem;
+  }
+  .cz-frame {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: min(100%, 30rem);
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0 auto;
+  }
+  .cz-status { grid-column: 1 / -1; grid-row: 2; width: auto; margin-top: 0; }
+  .cz-clues { grid-row: 3; height: auto; max-height: 16rem; }
+}
+
+@media (max-width: 520px) {
+  .cz-stage { grid-template-columns: 1fr; }
+  .cz-clues { grid-column: 1; grid-row: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-play, .cz-how, .cz-timer, .cz-act, .cz-sw, .cz-sw::after { transition: none; }
+  .cz-banner { animation: none; }
+}

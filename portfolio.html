@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio | Gal</title>
+  <meta name="description" content="Portfólio da Gal: vídeo editado, Instagram e artes." data-i18n-content="meta.description.portfolio">
+  <link rel="icon" href="assets/Ponto-G.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link
+    href="https://fonts.googleapis.com/css2?family=Boldonse&family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/portfolio.css">
+</head>
+<body data-title-key="meta.title.portfolio">
+
+  <!-- Cabeçalho fixo (igual ao da página inicial) -->
+  <header class="site-header">
+    <div class="header-left">
+      <a class="brand" href="index.html" aria-label="Gal, página inicial">
+        <img src="assets/logo.svg" alt="Gal" width="934" height="278">
+      </a>
+
+      <div class="lang-switch">
+        <button type="button" class="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" data-i18n-aria="lang.title" aria-label="Idioma">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <ellipse cx="12" cy="12" rx="4.2" ry="10"/>
+            <path d="M2 12h20M4.2 6.6h15.6M4.2 17.4h15.6"/>
+          </svg>
+        </button>
+
+        <ul id="lang-menu" class="lang-menu" hidden>
+          <li><button type="button" class="lang-option" data-lang="pt-BR" lang="pt-BR"><img class="flag" src="assets/flags/br.svg" alt="" width="24" height="16">Português (Brasil)</button></li>
+          <li><button type="button" class="lang-option" data-lang="en" lang="en"><img class="flag" src="assets/flags/en.svg" alt="" width="24" height="16">English</button></li>
+          <li><button type="button" class="lang-option" data-lang="es" lang="es"><img class="flag" src="assets/flags/es.svg" alt="" width="24" height="16">Español</button></li>
+          <li><button type="button" class="lang-option" data-lang="gl" lang="gl"><img class="flag" src="assets/flags/gl.svg" alt="" width="24" height="16">Galego</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n-aria="nav.menu" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Principal">
+      <ul>
+        <li>
+          <a href="index.html">
+            <img class="nav-img" src="assets/nav/inicio.png" alt="" data-i18n-alt="nav.home">
+            <span class="nav-text" data-i18n="nav.home">Início</span>
+          </a>
+        </li>
+        <li>
+          <a href="em-construcao.html">
+            <img class="nav-img" src="assets/nav/apoio.png" alt="" data-i18n-alt="nav.support">
+            <span class="nav-text" data-i18n="nav.support">Apoio</span>
+          </a>
+        </li>
+        <li>
+          <a href="portfolio.html" aria-current="page">
+            <img class="nav-img" src="assets/nav/portfolio.png" alt="" data-i18n-alt="nav.portfolio">
+            <span class="nav-text" data-i18n="nav.portfolio">Portfólio</span>
+          </a>
+        </li>
+        <li>
+          <a href="em-construcao.html">
+            <img class="nav-img" src="assets/nav/videos.png" alt="" data-i18n-alt="nav.videos">
+            <span class="nav-text" data-i18n="nav.videos">Vídeos</span>
+          </a>
+        </li>
+        <li>
+          <a href="em-construcao.html">
+            <img class="nav-img" src="assets/nav/posts.png" alt="" data-i18n-alt="nav.posts">
+            <span class="nav-text" data-i18n="nav.posts">Posts</span>
+          </a>
+        </li>
+        <li>
+          <a href="sala-de-jogos.html">
+            <img class="nav-img" src="assets/nav/sala-de-jogos.png" alt="" data-i18n-alt="nav.games">
+            <span class="nav-text" data-i18n="nav.games">Sala de jogos</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page">
+
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" data-i18n="portfolio.title">Portfólio</h1>
+          <p class="page-intro" data-i18n="portfolio.intro">Um pouco do que já criei: vídeo editado, projetos e artes.</p>
+        </div>
+
+        <div class="page-deco" aria-hidden="true">
+          <img class="d d-wave" src="assets/shapes/linha-laranja-1.svg" alt="">
+          <img class="d d-dots" src="assets/shapes/bolinhas-azuis.svg" alt="">
+          <img class="d d-bar"  src="assets/shapes/barra-rosa.svg" alt="">
+        </div>
+      </div>
+
+      <!-- Cards principais -->
+      <section class="featured">
+        <article class="card card-video">
+          <div class="card-media">
+            <!--
+              Player com prévia. Ajuste data-preview (em segundos) para mudar quanto do vídeo toca
+              antes de aparecer "Continuar no YouTube". Troque data-video-id para usar outro vídeo.
+            -->
+            <div class="player" id="player" data-video-id="b0d9m9LAdpM" data-preview="180">
+              <div class="player-stage"><div id="player-frame"></div></div>
+
+              <button type="button" class="player-surface" tabindex="-1" aria-hidden="true"></button>
+
+              <button type="button" class="player-poster" data-i18n-aria="player.watch" aria-label="Assistir à prévia">
+                <img src="https://github.com/user-attachments/assets/d0d25f1f-a88c-48fd-ba50-2cda4c271143" alt="" width="1280" height="720">
+                <span class="play" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+                </span>
+              </button>
+
+              <span class="player-badge"><span data-i18n="player.badge">Prévia</span> · <span class="player-min">3</span> min</span>
+
+              <div class="player-bar" hidden>
+                <button type="button" class="pbtn pbtn-play" aria-label="Reproduzir">
+                  <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+                  <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+                </button>
+                <input class="pseek" type="range" min="0" max="180" step="1" value="0" data-i18n-aria="player.progress" aria-label="Progresso da prévia">
+                <span class="ptime">0:00 / 3:00</span>
+                <button type="button" class="pbtn pbtn-mute" aria-label="Silenciar">
+                  <svg class="i-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                  <svg class="i-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m16 9 6 6m0-6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+                </button>
+                <button type="button" class="pbtn pbtn-fs" aria-label="Tela cheia">
+                  <svg class="i-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                  <svg class="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+                </button>
+              </div>
+
+              <div class="player-end" hidden>
+                <h3 class="player-end-title" data-i18n="player.end.title">Quer ver o resto?</h3>
+                <p class="player-end-text" data-i18n="player.end.text">Essa foi só a prévia. O vídeo completo está no YouTube.</p>
+                <div class="player-end-actions">
+                  <a class="btn-yellow-sm player-end-cta" href="https://www.youtube.com/watch?v=b0d9m9LAdpM&amp;t=180s" target="_blank" rel="noopener noreferrer" data-i18n="player.end.cta">Continuar no YouTube</a>
+                  <button type="button" class="btn-ghost-sm player-end-replay" data-i18n="player.end.replay">Rever a prévia</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <span class="card-tag">YouTube</span>
+            <h2 class="card-title">Minecraft: VISITEI O SERVIDOR DE 200K CASAS</h2>
+            <p class="card-text" data-i18n="card.video.text">Assista a uma prévia aqui e continue o vídeo completo no YouTube.</p>
+            <a class="card-cta" href="https://www.youtube.com/watch?v=b0d9m9LAdpM" target="_blank" rel="noopener noreferrer" data-i18n="card.video.cta">Assistir no YouTube</a>
+          </div>
+        </article>
+
+        <a class="card card-insta" href="https://www.instagram.com/republicadomine/" target="_blank" rel="noopener noreferrer">
+          <div class="card-media">
+            <img src="https://github.com/user-attachments/assets/826fb044-faf3-46cd-ab08-6ba928e77393" alt="" width="1080" height="1080">
+          </div>
+          <div class="card-body">
+            <span class="card-tag">Instagram</span>
+            <h2 class="card-title">@republicadomine</h2>
+            <p class="card-text" data-i18n="card.insta.text">Siga o perfil no Instagram.</p>
+            <span class="card-cta" data-i18n="card.insta.cta">Abrir Instagram</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Artes -->
+      <section class="gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="section-title" data-i18n="gallery.title">Artes</h2>
+        <ul class="art-grid">
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/e67a5302-468f-4b84-a555-5adfcf529fb1" data-name="Card MAM 2026">
+              <img src="https://github.com/user-attachments/assets/e67a5302-468f-4b84-a555-5adfcf529fb1" alt="Card MAM 2026" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/b65dbf49-d860-4c16-bb47-767116bbdb75" data-name="No Escuro">
+              <img src="https://github.com/user-attachments/assets/b65dbf49-d860-4c16-bb47-767116bbdb75" alt="No Escuro" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/f0f4a859-51d6-4a5f-b535-5693f3848f1c" data-name="Bloco Solto">
+              <img src="https://github.com/user-attachments/assets/f0f4a859-51d6-4a5f-b535-5693f3848f1c" alt="Bloco Solto" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/f4a3bdda-1155-4169-94c6-c85273a487c5" data-name="Banner MAM">
+              <img src="https://github.com/user-attachments/assets/f4a3bdda-1155-4169-94c6-c85273a487c5" alt="Banner MAM" width="1600" height="400" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/1b4f54b0-2ee8-480c-8334-4c7a53cd65e5" data-name="Bloco B">
+              <img src="https://github.com/user-attachments/assets/1b4f54b0-2ee8-480c-8334-4c7a53cd65e5" alt="Bloco B" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/c25df498-866a-4cf0-85e4-c9ef8a679a15" data-name="Símbolo Comunidade de Minecraft CMC">
+              <img src="https://github.com/user-attachments/assets/c25df498-866a-4cf0-85e4-c9ef8a679a15" alt="Símbolo Comunidade de Minecraft CMC" width="1080" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/3d878f2d-b979-4af8-af0e-744a7259317a" data-name="De olho">
+              <img src="https://github.com/user-attachments/assets/3d878f2d-b979-4af8-af0e-744a7259317a" alt="De olho" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/5e36b13c-5c61-4272-a64c-bdc93b3797d9" data-name="De repente">
+              <img src="https://github.com/user-attachments/assets/5e36b13c-5c61-4272-a64c-bdc93b3797d9" alt="De repente" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/b06e1c0b-da9a-4ca7-80b1-969aaa1a542f" data-name="Devagando">
+              <img src="https://github.com/user-attachments/assets/b06e1c0b-da9a-4ca7-80b1-969aaa1a542f" alt="Devagando" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/d547957c-9732-4fc0-b48d-9eb0ee44923f" data-name="Gal">
+              <img src="https://github.com/user-attachments/assets/d547957c-9732-4fc0-b48d-9eb0ee44923f" alt="Gal" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/47e7eeac-6256-4485-ba41-51e2b591ec75" data-name="Gcs">
+              <img src="https://github.com/user-attachments/assets/47e7eeac-6256-4485-ba41-51e2b591ec75" alt="Gcs" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/2c5166e1-fabb-4e2b-88ca-53abc0ad6f02" data-name="Gcs - Pets">
+              <img src="https://github.com/user-attachments/assets/2c5166e1-fabb-4e2b-88ca-53abc0ad6f02" alt="Gcs - Pets" width="1920" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/7e3b9f92-2ffd-420f-b9d7-b3c383e97554" data-name="Ícone De Olho">
+              <img src="https://github.com/user-attachments/assets/7e3b9f92-2ffd-420f-b9d7-b3c383e97554" alt="Ícone De Olho" width="1098" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="art" data-full="https://github.com/user-attachments/assets/58455fa3-5bd3-490e-8057-6fbe8dc23118" data-name="Edição de Thumbnail - Butcher">
+              <img src="https://github.com/user-attachments/assets/58455fa3-5bd3-490e-8057-6fbe8dc23118" alt="Edição de Thumbnail - Butcher" width="1098" height="1080" loading="lazy" decoding="async">
+            </button>
+          </li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Ampliar arte -->
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+    <figure class="lb-figure">
+      <img id="lightbox-img" alt="">
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-btn lb-close" data-i18n-aria="lightbox.close" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+    <button type="button" class="lb-btn lb-prev" data-i18n-aria="lightbox.prev" aria-label="Anterior">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>
+    </button>
+    <button type="button" class="lb-btn lb-next" data-i18n-aria="lightbox.next" aria-label="Próxima">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg>
+    </button>
+  </dialog>
+
+  <!-- Rodapé fixo (igual ao da página inicial) -->
+  <footer class="site-footer">
+    <p class="copyright">
+      © <span id="year">2026</span> Gal. <span data-i18n="footer.rights">Todos os direitos reservados.</span>
+      <span data-i18n="footer.credits">Desenvolvido por <a href="https://devbrendown.vercel.app" target="_blank"
+          rel="noopener noreferrer">DevBrendown</a>.</span>
+    </p>
+
+    <ul class="socials">
+      <li>
+        <a class="soc soc-yt" href="#" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <img src="assets/icons/youtube.svg" alt="" width="28" height="20">
+        </a>
+      </li>
+      <li>
+        <a class="soc soc-dc" href="#" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+          <img src="assets/icons/discord.svg" alt="" width="26" height="26">
+        </a>
+      </li>
+      <li>
+        <a class="soc soc-bs" href="#" target="_blank" rel="noopener noreferrer" aria-label="Bluesky">
+          <img src="assets/icons/bluesky.svg" alt="" width="26" height="23">
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/portfolio.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>
